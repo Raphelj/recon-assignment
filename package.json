@@ -1,0 +1,17 @@
+{
+  "name": "recon-agent-harness",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Recon: An agent harness and MCP server keeping AI usage aligned with how Northwind works.",
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm --prefix server run dev:api\" \"npm --prefix web run dev\"",
+    "dev:api": "npm --prefix server run dev:api",
+    "dev:mcp": "npm --prefix server run dev:mcp",
+    "dev:web": "npm --prefix web run dev",
+    "build": "npm --prefix server run build && npm --prefix web run build",
+    "test:demo": "npm --prefix server run test:demo"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
