@@ -29,6 +29,11 @@ A system prompt is a suggestion; a harness is an execution boundary. Recon treat
 - **Tried:** Embedding vector search for 4 mock pages.  
   **Dropped:** Overkill for a small mock knowledge base; transparent tag/keyword + signal matching makes it immediately obvious *why* a page and rule fired.
 
+### Key Learnings
+- **Prompting alone isn't governance:** Even a well-crafted system prompt can be overridden by conversational phrasing. Separating deterministic pre-checks and post-verification from the LLM call makes policy enforcement reliable and auditable.
+- **Blocking without coaching creates friction:** Simply saying "no" frustrates engineers; pairing a `BLOCKED_PENDING_SIGNOFF` verdict with Northwind's exact rule, `@priya`'s handle, and thinking questions turns a gate into a learning moment.
+- **MCP transport shapes adoption:** Supporting both stdio (local IDE) and stateless Streamable HTTP (`/mcp`) lets individual developers test locally while giving a 40-person company a zero-setup path via a single hosted URL.
+
 ---
 
 ## 2. How I Would Approach the Other Two Layers
@@ -91,7 +96,7 @@ Build the server first (`npm run build`), then register `recon-mcp` in **Claude 
   "mcpServers": {
     "recon": {
       "command": "node",
-      "args": ["D:/Projects/YE Stack/server/dist/mcp.js"],
+      "args": ["/path/to/recon-assignment/server/dist/mcp.js"],
       "env": {
         "GEMINI_API_KEY": "your-optional-gemini-key"
       }
